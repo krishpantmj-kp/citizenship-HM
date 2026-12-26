@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Contact Us | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#6fd0ff;">Get in Touch</span>
+    <h1>Contact Us</h1>
+    <p>Visit our campus in Mahendranagar or send us a message below.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container grid-2" style="align-items:start;">
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;">
+      <h2 class="font-serif" style="color:var(--navy);margin-bottom:1.25rem;">Send a Message</h2>
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.website }}
+        <div class="form-group"><label for="{{ form.name.id_for_label }}">Full Name *</label>{{ form.name }}</div>
+        <div class="form-grid">
+          <div class="form-group"><label for="{{ form.email.id_for_label }}">Email *</label>{{ form.email }}</div>
+          <div class="form-group"><label for="{{ form.phone.id_for_label }}">Phone</label>{{ form.phone }}</div>
+        </div>
+        <div class="form-group"><label for="{{ form.subject.id_for_label }}">Subject *</label>{{ form.subject }}</div>
+        <div class="form-group"><label for="{{ form.message.id_for_label }}">Message *</label>{{ form.message }}</div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;">
+      <h2 class="font-serif" style="color:var(--navy);margin-bottom:1rem;">Contact Information</h2>
+      <p style="margin-bottom:0.75rem;"><strong>Address:</strong> {{ site_settings.address }}</p>
+      <p style="margin-bottom:0.75rem;"><strong>Phone:</strong> <a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a></p>
+      <p style="margin-bottom:0.75rem;"><strong>Email:</strong> <a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a></p>
+      <p style="margin-bottom:1.25rem;"><strong>Hours:</strong> {{ site_settings.opening_hours }}</p>
+      <a href="https://wa.me/{{ site_settings.whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-navy btn-sm">Message on WhatsApp</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

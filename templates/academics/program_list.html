@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Academic Programs | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#6fd0ff;">Academics</span>
+    <h1>Academic Programs</h1>
+    <p>Explore our hospitality management programs. Entries marked draft/unverified are pending confirmation by the college.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid-3">
+      {% for program in programs %}
+      <article class="card">
+        <div class="card-media">
+          {% if program.image %}
+            <img src="{{ program.image.url }}" alt="{{ program.title }}" loading="lazy">
+          {% else %}
+            <span class="font-serif" style="font-size:2rem;font-weight:700;">{{ program.short_code|default:"CIHM" }}</span>
+          {% endif %}
+        </div>
+        <div class="card-body">
+          <span class="card-tag">{{ program.category }}</span>
+          <h2 class="card-title">{{ program.title }}</h2>
+          <p class="card-text">{{ program.short_description|truncatewords:26 }}</p>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <a href="{{ program.get_absolute_url }}" class="btn btn-navy btn-sm">Explore Details</a>
+            <a href="{% url 'admissions' %}?program={{ program.pk }}" class="btn btn-outline btn-sm">Apply Now</a>
+          </div>
+        </div>
+      </article>
+      {% empty %}
+      <p>No academic programs published yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

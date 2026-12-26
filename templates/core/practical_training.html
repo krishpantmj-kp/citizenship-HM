@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Practical Training | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#6fd0ff;">Hands-On Learning</span>
+    <h1>Practical Hospitality Training</h1>
+    <p>Explore the core operational areas of hospitality education managed through the college CMS.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container grid-3">
+    {% for item in training_areas %}
+    <article class="card">
+      <div class="card-media">
+        {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">{% else %}<span class="font-serif" style="font-size:1.3rem;">{{ item.area }}</span>{% endif %}
+      </div>
+      <div class="card-body">
+        <span class="card-tag">{{ item.area }}</span>
+        <h2 class="card-title">{{ item.title }}</h2>
+        <p class="card-text">{{ item.description }}</p>
+      </div>
+    </article>
+    {% empty %}<p>Practical training areas will appear here once added in CMS.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

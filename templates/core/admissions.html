@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Admissions | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#6fd0ff;">Admissions</span>
+    <h1>Apply for Admission</h1>
+    <p>Submit your inquiry below and our admissions team in Mahendranagar will contact you with verified eligibility, schedule, and fee details.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container grid-2" style="align-items:start;grid-template-columns:1.35fr 0.85fr;">
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;box-shadow:var(--shadow-sm);">
+      <h2 class="font-serif" style="color:var(--navy);margin-bottom:1.25rem;">Admission Inquiry Form</h2>
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.website }}
+        <div class="form-grid">
+          <div class="form-group"><label for="{{ form.student_name.id_for_label }}">Full Name *</label>{{ form.student_name }}</div>
+          <div class="form-group"><label for="{{ form.phone.id_for_label }}">Phone Number *</label>{{ form.phone }}</div>
+          <div class="form-group"><label for="{{ form.email.id_for_label }}">Email Address *</label>{{ form.email }}</div>
+          <div class="form-group"><label for="{{ form.interested_program.id_for_label }}">Interested Program</label>{{ form.interested_program }}</div>
+        </div>
+        <div class="form-group"><label for="{{ form.previous_education.id_for_label }}">Previous Education</label>{{ form.previous_education }}</div>
+        <div class="form-group"><label for="{{ form.message.id_for_label }}">Message / Questions</label>{{ form.message }}</div>
+        <button type="submit" class="btn btn-primary">Submit Admission Inquiry</button>
+      </form>
+    </div>
+    <aside style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;">
+      <h3 class="font-serif" style="color:var(--navy);margin-bottom:0.9rem;">Direct Contact</h3>
+      <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:1rem;">{{ site_settings.address }}</p>
+      <p style="font-size:0.92rem;margin-bottom:0.5rem;"><strong>Phone:</strong> <a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a></p>
+      <p style="font-size:0.92rem;margin-bottom:1.25rem;"><strong>Email:</strong> <a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a></p>
+      <a href="https://wa.me/{{ site_settings.whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-navy btn-sm" style="width:100%;">Chat on WhatsApp</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

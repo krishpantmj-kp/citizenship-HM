@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Events | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#6fd0ff;">Calendar</span>
+    <h1>College Events</h1>
+    <p>Workshops, orientations, seminars, and student activities at Citizen International.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container grid-3">
+    {% for ev in events %}
+    <article class="card">
+      <div class="card-body">
+        <span class="card-tag">{{ ev.event_date|date:"M d, Y" }}</span>
+        <h2 class="card-title">{{ ev.title }}</h2>
+        <p class="card-text">{{ ev.description }}</p>
+        <p style="font-size:0.84rem;color:var(--text-muted);">{{ ev.location }}</p>
+      </div>
+    </article>
+    {% empty %}<p>No events scheduled yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

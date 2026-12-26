@@ -1,0 +1,190 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ site_settings.meta_title }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ site_settings.meta_description }}{% endblock %}">
+  <meta name="theme-color" content="#082446">
+  <meta property="og:title" content="{% block og_title %}{{ site_settings.site_name }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ site_settings.meta_description }}{% endblock %}">
+  <meta property="og:type" content="website">
+
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="{% static 'icons/favicon.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'icons/apple-touch-icon.png' %}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Citizen">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  {% block intro %}{% endblock %}
+
+  <!-- Navbar -->
+  <header class="navbar {% block navbar_class %}is-solid{% endblock %}" id="mainNavbar">
+    <div class="container nav-inner">
+      <a href="{% url 'home' %}" class="nav-brand nav-brand-emblem" aria-label="{{ site_settings.site_name }}">
+        <span class="nav-emblem-ring">
+          <img src="{% static 'images/citizen-emblem.png' %}" alt="Citizen International Emblem" class="nav-emblem-img">
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+        <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+        <li><a href="{% url 'academics' %}" class="{% if request.resolver_match.url_name == 'academics' or request.resolver_match.url_name == 'program_detail' %}active{% endif %}">Academics</a></li>
+        <li><a href="{% url 'practical_training' %}" class="{% if request.resolver_match.url_name == 'practical_training' %}active{% endif %}">Training</a></li>
+        <li><a href="{% url 'career' %}" class="{% if request.resolver_match.url_name == 'career' %}active{% endif %}">Careers</a></li>
+        <li><a href="{% url 'gallery' %}" class="{% if request.resolver_match.url_name == 'gallery' %}active{% endif %}">Gallery</a></li>
+        <li><a href="{% url 'notice_list' %}" class="{% if request.resolver_match.url_name == 'notice_list' or request.resolver_match.url_name == 'notice_detail' %}active{% endif %}">Notices</a></li>
+        <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="{% url 'admissions' %}" class="btn btn-primary btn-sm btn-apply-desktop">Apply Now</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" type="button">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span class="nav-emblem-ring nav-emblem-ring-sm">
+          <img src="{% static 'images/citizen-emblem.png' %}" alt="Citizen International" class="nav-emblem-img">
+        </span>
+        <button id="mobileCloseBtn" type="button" aria-label="Close menu" style="background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;">&times;</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About Us</a></li>
+        <li><a href="{% url 'academics' %}">Academics &amp; Programs</a></li>
+        <li><a href="{% url 'practical_training' %}">Practical Training</a></li>
+        <li><a href="{% url 'facilities' %}">Facilities</a></li>
+        <li><a href="{% url 'admissions' %}">Admissions</a></li>
+        <li><a href="{% url 'career' %}">Career &amp; Internship</a></li>
+        <li><a href="{% url 'student_life' %}">Student Life</a></li>
+        <li><a href="{% url 'gallery' %}">Gallery</a></li>
+        <li><a href="{% url 'notice_list' %}">News &amp; Notices</a></li>
+        <li><a href="{% url 'events' %}">Events</a></li>
+        <li><a href="{% url 'faculty' %}">Faculty</a></li>
+        <li><a href="{% url 'contact' %}">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <a href="{% url 'admissions' %}" class="btn btn-primary" style="width:100%;margin-top:1.25rem;">Apply for Admission</a>
+      <button type="button" class="install-app-btn" data-install-app>
+        &#x2B07; INSTALL APP
+      </button>
+      <p style="font-size:0.76rem;color:rgba(255,255,255,0.6);margin-top:0.85rem;text-align:center;">
+        {{ site_settings.phone }} &middot; {{ site_settings.email }}
+      </p>
+    </div>
+  </aside>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="{% url 'home' %}" class="nav-brand-emblem" style="display:inline-flex;align-items:center;gap:0.85rem;margin-bottom:1rem;">
+            <span class="nav-emblem-ring">
+              <img src="{% static 'images/citizen-emblem.png' %}" alt="Citizen International Emblem" class="nav-emblem-img">
+            </span>
+            <span style="display:flex;flex-direction:column;line-height:1.2;">
+              <strong class="font-serif" style="color:#fff;font-size:1.12rem;">Citizen International</strong>
+              <span style="font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;color:#7cd4ff;">Hotel Management College</span>
+            </span>
+          </a>
+          <p style="font-size:0.9rem;max-width:300px;">
+            {{ site_settings.hero_description }}
+          </p>
+        </div>
+        <div>
+          <h4>Academics</h4>
+          <ul>
+            <li><a href="{% url 'academics' %}">All Programs</a></li>
+            <li><a href="{% url 'practical_training' %}">Practical Training</a></li>
+            <li><a href="{% url 'facilities' %}">Facilities</a></li>
+            <li><a href="{% url 'faculty' %}">Faculty</a></li>
+            <li><a href="{% url 'career' %}">Career &amp; Internship</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>College</h4>
+          <ul>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'admissions' %}">Admissions</a></li>
+            <li><a href="{% url 'notice_list' %}">News &amp; Notices</a></li>
+            <li><a href="{% url 'events' %}">Events</a></li>
+            <li><a href="{% url 'gallery' %}">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact &amp; Location</h4>
+          <ul>
+            <li>{{ site_settings.address }}</li>
+            <li><a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a></li>
+            <li><a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a></li>
+            <li>{{ site_settings.opening_hours }}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; {% now "Y" %} {{ site_settings.site_name }}. All rights reserved.</span>
+        <div style="display:flex;gap:1.25rem;">
+          <a href="{% url 'privacy' %}">Privacy Policy</a>
+          <a href="{% url 'terms' %}">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Web Push Permission Banner -->
+  <div class="push-banner" id="pushPromptBanner" role="dialog" aria-label="Notification Subscription">
+    <h4 style="color:var(--navy);font-size:1rem;margin-bottom:0.35rem;">Stay Updated with Citizen International</h4>
+    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.9rem;">
+      Receive important admission announcements, examination notices, academic updates and college events directly on your device.
+    </p>
+    <div style="display:flex;gap:0.6rem;">
+      <button type="button" class="btn btn-primary btn-sm" id="enablePushBtn">Enable Notifications</button>
+      <button type="button" class="btn btn-outline btn-sm" id="dismissPushBtn">Not Now</button>
+    </div>
+  </div>
+
+  <!-- iOS Install Guidance Modal -->
+  <div class="modal-overlay" id="iosInstallModal" role="dialog" aria-modal="true" aria-label="Install on iPhone or iPad">
+    <div class="modal-card">
+      <h3 class="font-serif" style="color:var(--navy);font-size:1.35rem;margin-bottom:0.6rem;">Install Citizen International</h3>
+      <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:1rem;">
+        To install this app on your iPhone or iPad:
+      </p>
+      <ol style="font-size:0.9rem;color:var(--text);padding-left:1.2rem;display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.25rem;">
+        <li>Tap the <strong>Share</strong> button in Safari.</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong> in the top-right corner.</li>
+      </ol>
+      <button type="button" class="btn btn-navy btn-sm" data-close-modal>Got it</button>
+    </div>
+  </div>
+
+  <script src="{% static 'js/app.js' %}"></script>
+  <script src="{% static 'js/pwa.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

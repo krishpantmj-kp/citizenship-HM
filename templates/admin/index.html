@@ -1,0 +1,87 @@
+{% extends "unfold/layouts/base_simple.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                Citizen International CMS Dashboard
+            </h1>
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+                Manage academics, admissions, news &amp; notices, gallery, and automatic Web Push notifications.
+            </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <a href="/admin/notices/notice/add/" class="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-primary-700">
+                <span class="material-symbols-outlined text-base">add</span>
+                Publish Notice
+            </a>
+            <a href="/" target="_blank" class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
+                <span class="material-symbols-outlined text-base">open_in_new</span>
+                View Website
+            </a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {% for card in kpi_cards %}
+        <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+            <p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ card.title }}</p>
+            <p class="mt-2 text-3xl font-bold text-primary-700 dark:text-primary-400">{{ card.value }}</p>
+            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ card.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+            <div class="mb-4 flex items-center justify-between">
+                <h2 class="text-base font-semibold text-gray-900 dark:text-white">Latest Notices &amp; Push Status</h2>
+                <a href="/admin/notices/notice/" class="text-xs font-medium text-primary-600 hover:underline">Manage all</a>
+            </div>
+            <div class="divide-y divide-gray-100 dark:divide-gray-800">
+                {% for notice in recent_notices %}
+                <div class="flex items-center justify-between py-3">
+                    <div class="min-w-0 pr-4">
+                        <a href="/admin/notices/notice/{{ notice.pk }}/change/" class="block truncate text-sm font-medium text-gray-900 hover:text-primary-600 dark:text-white">
+                            {{ notice.title }}
+                        </a>
+                        <p class="text-xs text-gray-500">{{ notice.get_category_display }} · {{ notice.published_at|date:"M d, Y" }}</p>
+                    </div>
+                    <span class="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium {% if notice.status == 'published' %}bg-green-100 text-green-700{% else %}bg-gray-100 text-gray-600{% endif %}">
+                        {{ notice.get_status_display }}
+                    </span>
+                </div>
+                {% empty %}
+                <p class="py-4 text-sm text-gray-500">No notices created yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+            <div class="mb-4 flex items-center justify-between">
+                <h2 class="text-base font-semibold text-gray-900 dark:text-white">Recent Admission Inquiries</h2>
+                <a href="/admin/notices/admissioninquiry/" class="text-xs font-medium text-primary-600 hover:underline">View inbox</a>
+            </div>
+            <div class="divide-y divide-gray-100 dark:divide-gray-800">
+                {% for inq in recent_inquiries %}
+                <div class="flex items-center justify-between py-3">
+                    <div class="min-w-0 pr-4">
+                        <a href="/admin/notices/admissioninquiry/{{ inq.pk }}/change/" class="block truncate text-sm font-medium text-gray-900 hover:text-primary-600 dark:text-white">
+                            {{ inq.student_name }}
+                        </a>
+                        <p class="text-xs text-gray-500">{{ inq.phone }} · {{ inq.interested_program.title|default:"General Inquiry" }}</p>
+                    </div>
+                    <span class="shrink-0 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
+                        {{ inq.get_status_display }}
+                    </span>
+                </div>
+                {% empty %}
+                <p class="py-4 text-sm text-gray-500">No admission inquiries yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

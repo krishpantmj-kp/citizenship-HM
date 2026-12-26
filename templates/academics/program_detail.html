@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ program.meta_title|default:program.title }} | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#6fd0ff;">{{ program.category }}</span>
+    <h1>{{ program.title }}</h1>
+    <p>{{ program.short_description }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container grid-2" style="align-items:start;grid-template-columns:1.6fr 1fr;">
+    <div>
+      {% if program.full_description %}
+      <h2 class="font-serif" style="color:var(--navy);margin-bottom:0.75rem;">Program Overview</h2>
+      <div style="margin-bottom:2rem;color:var(--text-muted);">{{ program.full_description|linebreaks }}</div>
+      {% endif %}
+
+      {% if modules %}
+      <h2 class="font-serif" style="color:var(--navy);margin-bottom:1rem;">Curriculum &amp; Modules</h2>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:2rem;">
+        {% for mod in modules %}
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.25rem;">
+          <strong style="color:var(--navy);">{{ mod.semester_or_level }}{% if mod.code %} &middot; {{ mod.code }}{% endif %}: {{ mod.title }}</strong>
+          {% if mod.description %}<p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.25rem;">{{ mod.description }}</p>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if program.qualification_info %}
+      <h2 class="font-serif" style="color:var(--navy);margin-bottom:0.5rem;">Qualification Information</h2>
+      <p style="color:var(--text-muted);margin-bottom:1.5rem;">{{ program.qualification_info }}</p>
+      {% endif %}
+    </div>
+
+    <aside style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;">
+      <h3 class="font-serif" style="color:var(--navy);margin-bottom:1rem;">Program Details</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.75rem;font-size:0.92rem;margin-bottom:1.5rem;">
+        <li><strong>Status:</strong> {{ program.get_status_display }}</li>
+        <li><strong>Duration:</strong> {{ program.duration|default:"To be confirmed by college" }}</li>
+        <li><strong>Eligibility:</strong> {{ program.eligibility|default:"To be confirmed by college" }}</li>
+        <li><strong>Fees:</strong> {{ program.fees_info|default:"Contact admissions office" }}</li>
+      </ul>
+      <a href="{% url 'admissions' %}?program={{ program.pk }}" class="btn btn-primary" style="width:100%;margin-bottom:0.65rem;">Apply for Admission</a>
+      {% if program.prospectus_pdf %}
+      <a href="{{ program.prospectus_pdf.url }}" class="btn btn-outline" style="width:100%;" target="_blank">Download Prospectus PDF</a>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

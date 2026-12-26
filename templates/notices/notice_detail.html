@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ notice.meta_title|default:notice.title }} | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#6fd0ff;">{{ notice.get_category_display }} &middot; {{ notice.published_at|date:"M d, Y" }}</span>
+    <h1>{{ notice.title }}</h1>
+    <p>{{ notice.short_description }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container grid-2" style="align-items:start;grid-template-columns:1.6fr 1fr;">
+    <article>
+      {% if notice.featured_image %}
+      <img src="{{ notice.featured_image.url }}" alt="{{ notice.title }}" style="border-radius:var(--radius-lg);margin-bottom:1.5rem;width:100%;">
+      {% endif %}
+      <div style="font-size:1.02rem;color:var(--text);margin-bottom:2rem;">{{ notice.content|linebreaks }}</div>
+      {% if notice.pdf_attachment %}
+      <a href="{{ notice.pdf_attachment.url }}" class="btn btn-primary" target="_blank">Download Attached PDF</a>
+      {% endif %}
+    </article>
+    <aside style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;">
+      <h3 class="font-serif" style="color:var(--navy);margin-bottom:1rem;">Recent Notices</h3>
+      <div style="display:flex;flex-direction:column;gap:0.9rem;">
+        {% for item in recent_notices %}
+        <a href="{{ item.get_absolute_url }}" style="border-bottom:1px solid var(--border);padding-bottom:0.75rem;display:block;">
+          <strong style="font-size:0.92rem;color:var(--navy);display:block;">{{ item.title }}</strong>
+          <span style="font-size:0.78rem;color:var(--text-muted);">{{ item.published_at|date:"M d, Y" }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

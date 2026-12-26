@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Gallery | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#6fd0ff;">Media</span>
+    <h1>College Gallery</h1>
+    <p>Browse campus photos, practical training albums, events, and videos.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2rem;">
+      <a href="{% url 'gallery' %}" class="btn btn-sm {% if not active_category %}btn-navy{% else %}btn-outline{% endif %}">All</a>
+      {% for val, label in categories %}
+        <a href="?category={{ val }}" class="btn btn-sm {% if active_category == val %}btn-navy{% else %}btn-outline{% endif %}">{{ label }}</a>
+      {% endfor %}
+    </div>
+    <div class="grid-3">
+      {% for img in images %}
+      <figure class="card">
+        <div class="card-media"><img src="{{ img.image.url }}" alt="{{ img.title|default:img.album.title }}" loading="lazy"></div>
+        {% if img.title or img.caption %}
+        <figcaption class="card-body">
+          <span class="card-tag">{{ img.album.get_category_display }}</span>
+          {% if img.title %}<h3 class="card-title" style="font-size:1.1rem;">{{ img.title }}</h3>{% endif %}
+          {% if img.caption %}<p style="font-size:0.86rem;color:var(--text-muted);">{{ img.caption }}</p>{% endif %}
+        </figcaption>
+        {% endif %}
+      </figure>
+      {% empty %}
+      <p>No gallery photos uploaded yet. Administrators can upload albums and photos in Django Unfold CMS.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

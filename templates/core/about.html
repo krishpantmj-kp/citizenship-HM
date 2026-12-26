@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About Us | {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<!-- Revamped About Hero -->
+<section class="page-hero">
+  <div class="container about-hero-grid">
+    <div>
+      <span class="eyebrow" style="color:#6fd0ff;">About Our College</span>
+      <h1>{{ page.title|default:"Shaping Tomorrow's Hospitality Professionals" }}</h1>
+      <p>{{ page.subtitle|default:"Citizen International Hotel Management College in Mahendranagar, Bhimdatta-04, Kanchanpur, Nepal — dedicated to practical hospitality education and professional excellence." }}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.8rem;margin-top:1.75rem;">
+        <a href="{% url 'academics' %}" class="btn btn-primary">Explore Programs</a>
+        <a href="{% url 'admissions' %}" class="btn btn-outline-light">Apply for Admission</a>
+      </div>
+    </div>
+    <div class="about-emblem-showcase">
+      <div class="about-emblem-card">
+        <img src="{% static 'images/citizen-emblem.png' %}" alt="Citizen International Emblem" style="width:100%;height:100%;object-fit:contain;">
+      </div>
+      <strong class="font-serif" style="font-size:1.25rem;display:block;color:#fff;margin-bottom:0.35rem;">Citizen International</strong>
+      <span style="font-size:0.86rem;color:rgba(255,255,255,0.78);">Hotel Management College &middot; Mahendranagar, Nepal</span>
+    </div>
+  </div>
+</section>
+
+<!-- Institutional Overview -->
+<section class="section">
+  <div class="container grid-2" style="align-items:center;">
+    <div class="reveal">
+      <span class="eyebrow">Who We Are</span>
+      <h2 class="section-title">Hospitality Education Grounded in Practical Excellence</h2>
+      {% if page and page.content %}
+        <div style="font-size:1.02rem;color:var(--text-muted);">{{ page.content|safe }}</div>
+      {% else %}
+        <p style="font-size:1.02rem;color:var(--text-muted);margin-bottom:1rem;">
+          Citizen International Hotel Management College serves aspiring hospitality professionals in Far-Western Nepal with structured academic learning, hands-on operational exposure, and clear career guidance.
+        </p>
+        <p style="font-size:0.95rem;color:var(--text-muted);">
+          We emphasize discipline, service etiquette, teamwork, and practical competence across core hospitality departments — preparing students to grow with confidence in the service and tourism industry.
+        </p>
+      {% endif %}
+    </div>
+    <div class="reveal" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);padding:1.75rem;box-shadow:var(--shadow-md);">
+      <img src="{% static 'images/citizen-logo.jpg' %}" alt="Citizen International Hotel Management College Branding" style="border-radius:var(--radius-md);width:100%;">
+      <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.85rem;text-align:center;">
+        Official branding supplied by Citizen International Hotel Management College.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="section section-surface">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="eyebrow">Purpose &amp; Direction</span>
+      <h2 class="section-title">Our Mission &amp; Vision</h2>
+      <p class="section-subtitle">Guided by quality education, student growth, and professional hospitality standards.</p>
+    </div>
+    <div class="grid-2">
+      <article class="mv-card mv-card-media reveal">
+        <div class="mv-media-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80"
+            alt="Hospitality training and fine dining service excellence"
+            class="mv-media-img"
+            loading="lazy"
+          >
+          <div class="mv-media-overlay"></div>
+          <span class="mv-badge">Mission</span>
+        </div>
+        <div class="mv-body">
+          <h3 class="card-title" style="font-size:1.48rem;">Developing Skilled &amp; Confident Professionals</h3>
+          <p style="color:var(--text-muted);">
+            To provide accessible, practical, and industry-aligned hospitality education that equips students with strong operational skills, communication ability, and professional ethics.
+          </p>
+        </div>
+      </article>
+      <article class="mv-card mv-card-media cyan reveal">
+        <div class="mv-media-wrap">
+          <img
+            src="{% static 'images/vision.jpg' %}"
+            alt="Luxury international hotel hospitality vision"
+            class="mv-media-img"
+            loading="lazy"
+          >
+          <div class="mv-media-overlay mv-media-overlay-cyan"></div>
+          <span class="mv-badge mv-badge-cyan">Vision</span>
+        </div>
+        <div class="mv-body">
+          <h3 class="card-title" style="font-size:1.48rem;">A Leading Hospitality Institution in the Region</h3>
+          <p style="color:var(--text-muted);">
+            To be recognized for high standards in hospitality learning, student mentorship, and meaningful pathways toward national and international career opportunities.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Core Pillars (Continuous Right-to-Left Slider) -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Core Pillars</span>
+      <h2 class="section-title">What Defines Our Learning Culture</h2>
+    </div>
+  </div>
+  <div class="marquee pillars-marquee" aria-label="Core Pillars Slider">
+    <div class="marquee-track pillars-track">
+      <!-- Set 1 -->
+      <article class="pillar-slide-card">
+        <div class="pillar-slide-media">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80" alt="Culinary and practical hospitality training" loading="lazy">
+          <span class="pillar-num-badge">01</span>
+        </div>
+        <div class="pillar-slide-body">
+          <h3 class="card-title" style="font-size:1.2rem;">Practical Focus</h3>
+          <p class="card-text" style="margin-bottom:0;">Hands-on exposure across culinary, service, front office, and housekeeping operations.</p>
+        </div>
+      </article>
+      <article class="pillar-slide-card">
+        <div class="pillar-slide-media">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Fine dining and professional hospitality standards" loading="lazy">
+          <span class="pillar-num-badge">02</span>
+        </div>
+        <div class="pillar-slide-body">
+          <h3 class="card-title" style="font-size:1.2rem;">Professional Standards</h3>
+          <p class="card-text" style="margin-bottom:0;">Emphasis on grooming, guest etiquette, hygiene, and workplace discipline.</p>
+        </div>
+      </article>
+      <article class="pillar-slide-card">
+        <div class="pillar-slide-media">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="Student mentorship and academic support" loading="lazy">
+          <span class="pillar-num-badge">03</span>
+        </div>
+        <div class="pillar-slide-body">
+          <h3 class="card-title" style="font-size:1.2rem;">Student Support</h3>
+          <p class="card-text" style="margin-bottom:0;">Accessible admissions guidance, academic notices, and mobile-first updates.</p>
+        </div>
+      </article>
+      <article class="pillar-slide-card">
+        <div class="pillar-slide-media">
+          <img src="{% static 'images/vision.jpg' %}" alt="International hotel career readiness" loading="lazy">
+          <span class="pillar-num-badge">04</span>
+        </div>
+        <div class="pillar-slide-body">
+          <h3 class="card-title" style="font-size:1.2rem;">Career Readiness</h3>
+          <p class="card-text" style="margin-bottom:0;">Structured preparation for real-world hospitality roles and internships.</p>
+        </div>
+      </article>
+      <!-- Set 2 (seamless infinite loop) -->
+      <article class="pillar-slide-card" aria-hidden="true">
+        <div class="pillar-slide-media">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy">
+          <span class="pillar-num-badge">01</span>
+        </div>
+        <div class="pillar-slide-body">
+          <h3 class="card-title" style="font-size:1.2rem;">Practical Focus</h3>
+          <p class="card-text" style="margin-bottom:0;">Hands-on exposure across culinary, service, front office, and housekeeping operations.</p>
+        </div>
+      </article>
+      <article class="pillar-slide-card" aria-hidden="true">
+        <div class="pillar-slide-media">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy">
+          <span class="pillar-num-badge">02</span>
+        </div>
+        <div class="pillar-slide-body">
+          <h3 class="card-title" style="font-size:1.2rem;">Professional Standards</h3>
+          <p class="card-text" style="margin-bottom:0;">Emphasis on grooming, guest etiquette, hygiene, and workplace discipline.</p>
+        </div>
+      </article>
+      <article class="pillar-slide-card" aria-hidden="true">
+        <div class="pillar-slide-media">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy">
+          <span class="pillar-num-badge">03</span>
+        </div>
+        <div class="pillar-slide-body">
+          <h3 class="card-title" style="font-size:1.2rem;">Student Support</h3>
+          <p class="card-text" style="margin-bottom:0;">Accessible admissions guidance, academic notices, and mobile-first updates.</p>
+        </div>
+      </article>
+      <article class="pillar-slide-card" aria-hidden="true">
+        <div class="pillar-slide-media">
+          <img src="{% static 'images/vision.jpg' %}" alt="" loading="lazy">
+          <span class="pillar-num-badge">04</span>
+        </div>
+        <div class="pillar-slide-body">
+          <h3 class="card-title" style="font-size:1.2rem;">Career Readiness</h3>
+          <p class="card-text" style="margin-bottom:0;">Structured preparation for real-world hospitality roles and internships.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Campus Location & CTA -->
+<section class="section section-navy">
+  <div class="container grid-2" style="align-items:center;">
+    <div class="reveal">
+      <span class="eyebrow" style="color:#6fd0ff;">Visit Us</span>
+      <h2 class="section-title">Located in Mahendranagar, Kanchanpur</h2>
+      <p class="section-subtitle" style="margin-bottom:1.25rem;">
+        {{ site_settings.address }}<br>
+        Phone: {{ site_settings.phone }} &middot; Email: {{ site_settings.email }}
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
+        <a href="{% url 'admissions' %}" class="btn btn-primary">Apply for Admission</a>
+        <a href="{% url 'contact' %}" class="btn btn-outline-light">Contact Us</a>
+      </div>
+    </div>
+    <div class="reveal" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:var(--radius-xl);padding:2rem;">
+      <h3 class="font-serif" style="font-size:1.35rem;color:#fff;margin-bottom:0.75rem;">Editable CMS Content</h3>
+      <p style="font-size:0.92rem;color:rgba(255,255,255,0.8);margin-bottom:0;">
+        College administrators can update this About page's verified history, mission, leadership message, and qualification details anytime in Django Unfold CMS under <strong>Website Pages</strong> without editing code.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Career &amp; Internship | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#6fd0ff;">Careers</span>
+    <h1>Career &amp; Internship Pathways</h1>
+    <p>Explore hospitality career sectors and professional readiness opportunities.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container grid-3">
+    {% for item in pathways %}
+    <div class="feature-card">
+      <span class="card-tag">{{ item.sector }}</span>
+      <h2 class="card-title">{{ item.title }}</h2>
+      <p class="card-text">{{ item.description }}</p>
+    </div>
+    {% empty %}<p>Career pathways will appear here once added in CMS.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Faculty | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#6fd0ff;">Academic Team</span>
+    <h1>Our Faculty</h1>
+    <p>Verified faculty profiles managed directly by the college administration.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container grid-3">
+    {% for member in faculty_list %}
+    <article class="card">
+      <div class="card-media">
+        {% if member.photo %}<img src="{{ member.photo.url }}" alt="{{ member.name }}" loading="lazy">{% else %}<span class="font-serif" style="font-size:2rem;">{{ member.name|slice:":1" }}</span>{% endif %}
+      </div>
+      <div class="card-body">
+        <span class="card-tag">{{ member.department|default:"Faculty" }}</span>
+        <h2 class="card-title">{{ member.name }}</h2>
+        <p style="font-weight:700;font-size:0.9rem;color:var(--royal);margin-bottom:0.4rem;">{{ member.designation }}</p>
+        {% if member.bio %}<p class="card-text">{{ member.bio }}</p>{% endif %}
+      </div>
+    </article>
+    {% empty %}<p>Faculty profiles will appear here once added and verified by the college.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

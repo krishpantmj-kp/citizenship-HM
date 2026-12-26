@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Student Life | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#6fd0ff;">Campus Life</span>
+    <h1>Student Life</h1>
+    <p>Discover workshops, hospitality activities, events, and community life at Citizen International.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="font-serif" style="color:var(--navy);margin-bottom:1.5rem;">Upcoming &amp; Recent Events</h2>
+    <div class="grid-3">
+      {% for ev in events %}
+      <article class="card">
+        <div class="card-body">
+          <span class="card-tag">{{ ev.event_date|date:"M d, Y" }}</span>
+          <h3 class="card-title">{{ ev.title }}</h3>
+          <p class="card-text">{{ ev.description|truncatewords:22 }}</p>
+          <p style="font-size:0.82rem;color:var(--text-muted);">{{ ev.location }}</p>
+        </div>
+      </article>
+      {% empty %}<p>Events will appear here once published in CMS.</p>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}News &amp; Notices | {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#6fd0ff;">Announcements</span>
+    <h1>News &amp; Notices</h1>
+    <p>Official admission announcements, examination schedules, academic notices, and college updates.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <form method="get" style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:2rem;">
+      <input type="text" name="q" value="{{ query }}" placeholder="Search notices..." class="form-control" style="max-width:300px;">
+      <select name="category" class="form-control" style="max-width:200px;">
+        <option value="">All Categories</option>
+        {% for val, label in categories %}
+          <option value="{{ val }}" {% if active_category == val %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-navy btn-sm">Filter</button>
+    </form>
+
+    <div class="grid-2">
+      {% for notice in page_obj %}
+      <article class="notice-card {% if notice.priority == 'urgent' %}is-urgent{% elif notice.category == 'admission' %}is-admission{% endif %}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.5rem;">
+          <span class="card-tag" style="margin:0;">{{ notice.get_category_display }}</span>
+          <span style="font-size:0.8rem;color:var(--text-muted);">{{ notice.published_at|date:"M d, Y" }}</span>
+        </div>
+        <h2 class="card-title" style="font-size:1.25rem;">
+          <a href="{{ notice.get_absolute_url }}">{{ notice.title }}</a>
+        </h2>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.9rem;">{{ notice.short_description }}</p>
+        <a href="{{ notice.get_absolute_url }}" style="font-size:0.86rem;font-weight:700;color:var(--royal);">Read full notice &rarr;</a>
+      </article>
+      {% empty %}
+      <p>No published notices match your search.</p>
+      {% endfor %}
+    </div>
+
+    {% if page_obj.has_other_pages %}
+    <div style="display:flex;justify-content:center;gap:0.5rem;margin-top:2.5rem;">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}&category={{ active_category }}&q={{ query }}" class="btn btn-outline btn-sm">&larr; Previous</a>
+      {% endif %}
+      <span class="btn btn-navy btn-sm" style="cursor:default;">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&category={{ active_category }}&q={{ query }}" class="btn btn-outline btn-sm">Next &rarr;</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

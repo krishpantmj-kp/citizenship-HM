@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block navbar_class %}{% endblock %}
+
+{% block intro %}
+<div class="intro-overlay" id="introOverlay" role="status" aria-label="Welcome to Citizen International Hotel Management College">
+  <div class="splash-ambient"></div>
+  <div class="splash-content">
+    <div class="splash-emblem-wrap">
+      <span class="splash-ring splash-ring-outer"></span>
+      <span class="splash-ring splash-ring-inner"></span>
+      <div class="splash-emblem-core">
+        <img src="{% static 'images/citizen-emblem.png' %}" alt="Citizen International Emblem">
+      </div>
+    </div>
+    <h2 class="splash-title font-serif">Citizen International</h2>
+    <p class="splash-subtitle">Hotel Management College &middot; Mahendranagar</p>
+    <div class="splash-progress"><span class="splash-progress-bar"></span></div>
+  </div>
+  <button type="button" class="intro-skip" id="introSkipBtn">Skip Intro</button>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- 01. Cinematic Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow" style="color:#6fd0ff;">Mahendranagar, Kanchanpur, Nepal</span>
+      <h1 class="hero-title">{{ site_settings.tagline }}</h1>
+      <p class="hero-desc">{{ site_settings.hero_description }}</p>
+      <div class="hero-ctas">
+        <a href="{% url 'academics' %}" class="btn btn-primary">Explore Programs</a>
+        <a href="{% url 'admissions' %}" class="btn btn-outline-light">Apply for Admission</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-logo">
+        <img src="{% static 'images/citizen-logo.jpg' %}" alt="Citizen International Hotel Management College">
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge">
+          <strong>Practical Focus</strong>
+          <span>Hands-on hospitality training</span>
+        </div>
+        <div class="hero-badge">
+          <strong>Global Pathways</strong>
+          <span>LCCI &amp; SQA qualification tracks*</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02. College Introduction -->
+<section class="section">
+  <div class="container grid-2" style="align-items:center;">
+    <div class="reveal">
+      <span class="eyebrow">Welcome to Citizen International</span>
+      <h2 class="section-title">International Standards in Hospitality Education</h2>
+      <p style="color:var(--text-muted);margin-bottom:1.25rem;">
+        Located in Mahendranagar, Bhimdatta-04, Kanchanpur, Citizen International Hotel Management College prepares aspiring hospitality professionals through structured academic study, practical skill development, and career-oriented guidance.
+      </p>
+      <a href="{% url 'about' %}" class="btn btn-outline">Discover Our Story</a>
+    </div>
+    <div class="reveal quick-highlights-box">
+      <h3 class="font-serif" style="color:var(--navy);font-size:1.45rem;margin-bottom:1rem;">Quick Highlights</h3>
+      <div class="quick-highlights-grid">
+        <div class="qh-item">
+          <strong style="color:var(--royal);font-size:1.1rem;display:block;">Practical First</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted);">Applied hospitality learning</span>
+        </div>
+        <div class="qh-item">
+          <strong style="color:var(--royal);font-size:1.1rem;display:block;">Modern CMS</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted);">Live notices &amp; push alerts</span>
+        </div>
+        <div class="qh-item">
+          <strong style="color:var(--royal);font-size:1.1rem;display:block;">Installable App</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted);">Mobile PWA experience</span>
+        </div>
+        <div class="qh-item">
+          <strong style="color:var(--royal);font-size:1.1rem;display:block;">Student Support</strong>
+          <span style="font-size:0.86rem;color:var(--text-muted);">Dedicated admissions team</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03. Academic Programs -->
+<section class="section section-surface">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="eyebrow">Academics</span>
+      <h2 class="section-title">Academic Programs</h2>
+      <p class="section-subtitle">Explore our hospitality management programs managed directly through the college CMS. Program details marked unverified are pending final confirmation.</p>
+    </div>
+    <div class="grid-3">
+      {% for program in programs %}
+      <article class="card reveal">
+        <div class="card-media">
+          {% if program.image %}
+          <img src="{{ program.image.url }}" alt="{{ program.title }}" loading="lazy">
+          {% else %}
+          <span class="font-serif" style="font-size:2rem;font-weight:700;">{{ program.short_code|default:"CIHM" }}</span>
+          {% endif %}
+        </div>
+        <div class="card-body">
+          <span class="card-tag">{{ program.category }}</span>
+          <h3 class="card-title">{{ program.title }}</h3>
+          <p class="card-text">{{ program.short_description|truncatewords:24 }}</p>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <a href="{{ program.get_absolute_url }}" class="btn btn-navy btn-sm">Explore Details</a>
+            <a href="{% url 'admissions' %}?program={{ program.pk }}" class="btn btn-outline btn-sm">Apply Now</a>
+          </div>
+        </div>
+      </article>
+      {% empty %}
+      <p>Programs will appear here once published in the CMS.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 04. Why Choose Citizen -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Why Choose Citizen</span>
+      <h2 class="section-title">Built for Hospitality Excellence</h2>
+    </div>
+    <div class="grid-3">
+      <div class="feature-card reveal"><div class="feature-num">01</div><h3 class="card-title">International Qualification Pathways</h3><p class="card-text">Structured progression aligned with verified qualification arrangements.</p></div>
+      <div class="feature-card reveal"><div class="feature-num">02</div><h3 class="card-title">Practical Learning</h3><p class="card-text">Focused exposure to culinary, service, front office, and hotel operations.</p></div>
+      <div class="feature-card reveal"><div class="feature-num">03</div><h3 class="card-title">Experienced Faculty</h3><p class="card-text">Guided mentorship from instructors committed to hospitality standards.</p></div>
+      <div class="feature-card reveal"><div class="feature-num">04</div><h3 class="card-title">Industry Exposure</h3><p class="card-text">Preparation for real-world hospitality environments and guest service.</p></div>
+      <div class="feature-card reveal"><div class="feature-num">05</div><h3 class="card-title">Career Preparation</h3><p class="card-text">Communication, grooming, teamwork, and professional workplace readiness.</p></div>
+      <div class="feature-card reveal"><div class="feature-num">06</div><h3 class="card-title">Quality Education</h3><p class="card-text">Clear academic governance and student-focused support systems.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05. Practical Training Right-to-Left Slider -->
+<section class="section section-surface">
+  <div class="container" style="margin-bottom:2rem;">
+    <div class="section-header reveal" style="margin-bottom:0;">
+      <span class="eyebrow">Practical Training</span>
+      <h2 class="section-title">Hands-On Hospitality Disciplines</h2>
+    </div>
+  </div>
+  <div class="marquee" aria-label="Practical Training Slider">
+    <div class="marquee-track">
+      {% for item in training_areas %}
+      <div class="marquee-item">
+        <span class="card-tag">{{ item.area }}</span>
+        <h3 class="card-title" style="font-size:1.18rem;">{{ item.title }}</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);">{{ item.description|truncatewords:18 }}</p>
+      </div>
+      {% endfor %}
+      {% for item in training_areas %}
+      <div class="marquee-item" aria-hidden="true">
+        <span class="card-tag">{{ item.area }}</span>
+        <h3 class="card-title" style="font-size:1.18rem;">{{ item.title }}</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);">{{ item.description|truncatewords:18 }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 06. International Qualifications -->
+<section class="section section-navy">
+  <div class="container grid-2" style="align-items:center;">
+    <div class="reveal">
+      <span class="eyebrow" style="color:#6fd0ff;">Qualification Pathways</span>
+      <h2 class="section-title">LCCI Global Qualifications &amp; SQA</h2>
+      <p class="section-subtitle" style="margin-bottom:1.25rem;">
+        Citizen International references LCCI Global Qualifications and SQA (Scottish Qualifications Authority) as part of its supplied branding. Exact accreditation, awarding authority, and equivalency statements are subject to formal confirmation by the college before publication.
+      </p>
+      <a href="{% url 'about' %}" class="btn btn-outline-light">Learn More</a>
+    </div>
+    <div class="reveal" style="background:var(--white);border-radius:var(--radius-xl);padding:2rem;box-shadow:var(--shadow-lg);">
+      <img src="{% static 'images/citizen-logo.jpg' %}" alt="Citizen International with LCCI and SQA branding">
+    </div>
+  </div>
+</section>
+
+<!-- 07. Latest News & Notices -->
+<section class="section">
+  <div class="container">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:2.5rem;">
+      <div>
+        <span class="eyebrow">Announcements</span>
+        <h2 class="section-title" style="margin-bottom:0;">Latest News &amp; Notices</h2>
+      </div>
+      <a href="{% url 'notice_list' %}" class="btn btn-outline btn-sm">View All Notices</a>
+    </div>
+    <div class="grid-2">
+      {% for notice in latest_notices %}
+      <article class="notice-card {% if notice.priority == 'urgent' %}is-urgent{% elif notice.category == 'admission' %}is-admission{% endif %} reveal">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.5rem;">
+          <span class="card-tag" style="margin:0;">{{ notice.get_category_display }}</span>
+          <span style="font-size:0.8rem;color:var(--text-muted);">{{ notice.published_at|date:"M d, Y" }}</span>
+        </div>
+        <h3 class="card-title" style="font-size:1.22rem;">
+          <a href="{{ notice.get_absolute_url }}">{{ notice.title }}</a>
+        </h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.85rem;">{{ notice.short_description|truncatewords:22 }}</p>
+        <a href="{{ notice.get_absolute_url }}" style="font-size:0.86rem;font-weight:700;color:var(--royal);">Read full notice &rarr;</a>
+      </article>
+      {% empty %}
+      <p>No published notices yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 08. Admission CTA -->
+<section class="section section-surface">
+  <div class="container" style="text-align:center;max-width:740px;">
+    <span class="eyebrow">Admissions</span>
+    <h2 class="section-title">Ready to Begin Your Hospitality Journey?</h2>
+    <p class="section-subtitle" style="margin-bottom:2rem;">
+      Speak with our admissions team in Mahendranagar or submit an online inquiry to learn more about our programs.
+    </p>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:0.9rem;">
+      <a href="{% url 'admissions' %}" class="btn btn-primary">Apply for Admission</a>
+      <button type="button" class="btn btn-navy" data-install-app>Install Mobile App</button>
+    </div>
+  </div>
+</section>
+{% endblock %}
